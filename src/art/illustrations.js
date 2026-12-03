@@ -1,0 +1,27 @@
+// Hand-drawn SVG scenes shown above each part of the letter.
+// Keys match the `icon` field in src/data/letter.js.
+const BG=(c)=>`<rect width="160" height="96" rx="12" fill="${c}"/>`;
+const SN='<path d="M0 78Q40 66 80 76T160 72V96H0z" fill="#eef4f7"/>';
+export const ILLOS={
+ chat:`<svg viewBox="0 0 160 96">${BG("#17403a")}<rect x="18" y="14" width="74" height="30" rx="12" fill="#fcfaf4"/><path d="M30 44l-6 10 16-10z" fill="#fcfaf4"/><circle class="bulb" cx="42" cy="29" r="3" fill="#c8354b"/><circle class="bulb" cx="55" cy="29" r="3" fill="#f6d27a" style="animation-delay:.4s"/><circle class="bulb" cx="68" cy="29" r="3" fill="#2f7a56" style="animation-delay:.8s"/>
+  <rect x="68" y="52" width="74" height="30" rx="12" fill="#c8354b"/><path d="M130 82l6 10-16-10z" fill="#c8354b"/><path transform="translate(105 62)" d="M0 14C-9 8-10 5-10 3a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 2-1 5-10 11z" fill="#fff"/></svg>`,
+ shore:`<svg viewBox="0 0 160 96">${BG("#0a1a26")}<circle class="bulb" cx="22" cy="16" r="1.5" fill="#fff"/><circle class="bulb" cx="50" cy="26" r="1.2" fill="#f6d27a" style="animation-delay:.7s"/><circle class="bulb" cx="140" cy="14" r="1.4" fill="#fff" style="animation-delay:1.2s"/>
+  <circle cx="112" cy="26" r="11" fill="#f6d27a"/><rect y="46" width="160" height="30" fill="#12395a"/><g stroke="#f6d27a" stroke-width="2" opacity=".7"><path d="M104 50h16M102 56h20M106 62h12M108 68h8"/></g>
+  <path d="M0 76Q40 70 80 76T160 74V96H0z" fill="#d9c08a"/><path d="M0 74Q40 68 80 74T160 72" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M60 90c-8-6-10-9-10-12a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 6-10 12z" fill="#c8354b"/></svg>`,
+ grad:`<svg viewBox="0 0 160 96">${BG("#17403a")}<path d="M52 52v16c0 8 56 8 56 0V52z" fill="#0a1a26"/><path d="M80 24l50 20-50 20-50-20z" fill="#0a1a26" stroke="#f6d27a" stroke-width="2"/><path d="M122 47v22" stroke="#f6d27a" stroke-width="2"/><circle cx="122" cy="72" r="4" fill="#c8354b"/><circle class="bulb" cx="28" cy="20" r="2" fill="#f6d27a"/><circle class="bulb" cx="138" cy="20" r="2" fill="#fff" style="animation-delay:.6s"/><circle class="bulb" cx="24" cy="76" r="1.6" fill="#fff" style="animation-delay:1s"/></svg>`,
+ star:`<svg viewBox="0 0 160 96">${BG("#0a1a26")}<circle class="bulb" cx="20" cy="20" r="1.6" fill="#f6d27a"/><circle class="bulb" cx="60" cy="12" r="1.3" fill="#fff" style="animation-delay:.5s"/><circle class="bulb" cx="95" cy="24" r="1.5" fill="#f6d27a" style="animation-delay:1s"/><circle class="bulb" cx="40" cy="38" r="1.2" fill="#fff" style="animation-delay:1.4s"/>
+  <circle cx="124" cy="28" r="15" fill="#f6d27a"/><circle cx="131" cy="23" r="13" fill="#0a1a26"/>${SN}
+  <rect x="62" y="56" width="36" height="24" fill="#8c1a2d"/><path d="M58 57l22-18 22 18z" fill="#fff"/><rect class="bulb" x="68" y="63" width="8" height="8" fill="#f6d27a"/><rect class="bulb" x="84" y="63" width="8" height="8" fill="#f6d27a" style="animation-delay:.8s"/></svg>`,
+ gift:`<svg viewBox="0 0 160 96">${BG("#17403a")}<circle cx="22" cy="18" r="2" fill="#fff"/><circle cx="140" cy="30" r="2" fill="#fff"/><circle cx="118" cy="12" r="1.5" fill="#fff"/>${SN}
+  <rect x="30" y="52" width="40" height="30" fill="#c8354b"/><rect x="47" y="52" width="6" height="30" fill="#f6d27a"/><path d="M50 52c-12-14-20-2-6 0zM50 52c12-14 20-2 6 0z" fill="none" stroke="#f6d27a" stroke-width="3"/>
+  <rect x="76" y="40" width="34" height="42" fill="#2f7a56"/><rect x="90" y="40" width="6" height="42" fill="#f6d27a"/><path d="M93 40c-10-13-17-2-5 0zM93 40c10-13 17-2 5 0z" fill="none" stroke="#f6d27a" stroke-width="3"/>
+  <rect x="114" y="62" width="26" height="20" fill="#6ec1ff"/><rect x="124" y="62" width="6" height="20" fill="#fff"/></svg>`,
+ tree:`<svg viewBox="0 0 160 96">${BG("#0a1a26")}${SN}<path d="M80 10l20 24h-10l20 24h-14l22 24H42l22-24H50l20-24H60z" fill="#2f7a56"/><rect x="76" y="80" width="8" height="8" fill="#6b4226"/>
+  <path d="M80 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L80 16.4 75 19.2l1.2-5.6L72 9.8l5.6-.6z" fill="#f6d27a"/>
+  <circle class="bulb" cx="72" cy="36" r="3" fill="#ff4d5e"/><circle class="bulb" cx="90" cy="46" r="3" fill="#f6d27a" style="animation-delay:.5s"/><circle class="bulb" cx="66" cy="58" r="3" fill="#6ec1ff" style="animation-delay:1s"/><circle class="bulb" cx="96" cy="68" r="3" fill="#ff4d5e" style="animation-delay:.3s"/><circle class="bulb" cx="76" cy="70" r="3" fill="#f6d27a" style="animation-delay:1.3s"/>
+  <rect x="112" y="64" width="18" height="16" fill="#c8354b"/><rect x="119" y="64" width="4" height="16" fill="#f6d27a"/><rect x="26" y="68" width="14" height="12" fill="#6ec1ff"/></svg>`,
+ heart:`<svg viewBox="0 0 160 96">${BG("#17403a")}<circle cx="80" cy="48" r="32" fill="none" stroke="#2f7a56" stroke-width="12"/><circle cx="80" cy="48" r="32" fill="none" stroke="#1f6b4f" stroke-width="4" stroke-dasharray="3 7"/>
+  <circle cx="58" cy="30" r="3" fill="#c8354b"/><circle cx="104" cy="66" r="3" fill="#c8354b"/><circle cx="106" cy="30" r="3" fill="#c8354b"/><circle cx="56" cy="68" r="3" fill="#c8354b"/>
+  <path d="M80 62C64 51 60 45 60 40a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 5-4 11-20 22z" fill="#c8354b"><animateTransform attributeName="transform" type="scale" values="1;1.08;1" dur="1.6s" repeatCount="indefinite" additive="sum"/></path>
+  <path d="M80 12l-12 8 12 6 12-6z M70 22l-8 10 10-2zM90 22l8 10-10-2z" fill="#c8354b" transform="translate(0 -2)"/><circle cx="80" cy="20" r="3" fill="#f6d27a"/></svg>`
+};
