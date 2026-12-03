@@ -29,13 +29,15 @@ main{position:relative;height:100%;display:grid;place-items:center;padding:16px}
 .env:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
 @keyframes float{50%{transform:translateY(-10px)}}
 .env svg{width:100%;height:100%;overflow:visible}
-.flap{transform-origin:50% 0;transform-box:fill-box;transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.flap{transform-origin:50% 0;transform-box:fill-box;backface-visibility:hidden;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
 .seal{transform-origin:150px 112px;transition:opacity .3s .6s,transform .2s ease}
 .env:not(:disabled):hover .seal,.env:focus-visible .seal{transform:scale(1.08)}
-.open .flap{transform:scaleY(-1)}
+.open .flap{transform:rotateX(-180deg)}
 .open .seal{opacity:0;transition-delay:0s}
+.open:not(.gone):not(.closing) .env{animation:none;transform:translateY(-5px) scale(1.02)}
 .gone .env{transform:translateY(120px) scale(.8);opacity:0;pointer-events:none;animation:none}
 .gone .hint{opacity:0}
+.closing .env{animation:none;transform:translateY(0) scale(1);opacity:1;pointer-events:none}
 
 /* letter */
 .letter{position:absolute;inset:auto 0 auto 0;top:50%;transform:translateY(60%) scale(.9);transform-origin:center bottom;opacity:0;pointer-events:none;
@@ -46,6 +48,11 @@ main{position:relative;height:100%;display:grid;place-items:center;padding:16px}
   0%{transform:translateY(60%) scale(.9) rotateX(7deg)}
   72%{transform:translateY(-52%) scale(1.015) rotateX(-1deg)}
   100%{transform:translateY(-50%) scale(1) rotateX(0)}
+}
+.closing .letter{animation:paper-return .9s cubic-bezier(.5,0,.7,.2) both;pointer-events:none}
+@keyframes paper-return{
+  0%{transform:translateY(-50%) scale(1) rotateX(0);opacity:1}
+  100%{transform:translateY(60%) scale(.92) rotateX(-6deg);opacity:0}
 }
 .icon{overflow:hidden;flex:none;width:176px;height:106px;margin:0 auto 14px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .icon svg{width:100%;height:100%}
