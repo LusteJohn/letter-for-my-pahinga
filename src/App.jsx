@@ -63,7 +63,7 @@ export default function App() {
       <ShootingStars />
       <TapHearts />
       <main>
-        <div className={"stage" + (flap ? " open" : "") + (gone ? " gone" : "")} id="stage">
+        <div className={"stage" + (flap ? " open" : "") + (gone ? " gone" : "") + (closing ? " closing" : "")} id="stage">
           <Envelope envelopeRef={envelopeRef} onClick={open} />
           <p className="hint"><Sparkles size={20} color="#f6d27a" fill="#f6d27a" />Tap or press Enter to open your letter</p>
           {mounted && <Letter key={run} active={gone} onClose={close} />}
