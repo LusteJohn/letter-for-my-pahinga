@@ -17,6 +17,17 @@ export const MILESTONES = [
   { iso: "2026-11-10", label: "days since the shoreline" },
 ];
 
+export const BACKGROUNDS = {
+  opening: { top: "#163a46", bottom: "#0a1a26", glow: "#f6d27a", accent: "#f6d27a", art: "stars" },
+  conversation: { top: "#214b50", bottom: "#10252f", glow: "#8ce0d0", accent: "#8ce0d0", art: "chat" },
+  reflection: { top: "#263454", bottom: "#101a30", glow: "#c5caff", accent: "#c5caff", art: "moon" },
+  shoreline: { top: "#31566a", bottom: "#142733", glow: "#ffd29a", accent: "#ffd29a", art: "shore" },
+  memories: { top: "#4b3b50", bottom: "#201d31", glow: "#ffc4bc", accent: "#ffc4bc", art: "memories" },
+  gratitude: { top: "#4b3442", bottom: "#211b2a", glow: "#ff9eaa", accent: "#ff9eaa", art: "heart" },
+  dreams: { top: "#28424d", bottom: "#101c2a", glow: "#b2e6cf", accent: "#b2e6cf", art: "hills" },
+  ending: { top: "#493347", bottom: "#1d1b2b", glow: "#ffd27a", accent: "#ffd27a", art: "heart" },
+};
+
 // Gentle replies she can tap at the end (they only show on her screen).
 export const REPLIES = {
   thanks: "Salamat gid sa pagbasa, lablab. Happy gid ko nga na-read mo ni po. — My Programmer",
@@ -26,23 +37,23 @@ export const REPLIES = {
 
 // Each part: icon (see src/art/illustrations.js) OR photos, a title, text paragraphs, optional list.
 export const PAGES = [
- {icon:"star", title:"My letter for my lablab", text:[
+ {background:"opening", icon:"star", title:"My letter for my lablab", text:[
   `I know nga medyo nagaliko-liko akon way of expressing myself kung i-verbalize ko ni, so gin-letter ko na lang sya po.`,
   `Almost 2 months na ta since we started talking last October 1, 2026. Sang una, may boundaries or fine lines pa kita, pero the way we communicated—exchanging messages and sharing your random thoughts—made me laugh and genuinely happy, kay nag-align gid sya sa way ko mag-think, kag nag-click dayon kita.`]},
- {icon:"chat", title:"Something new", text:[
+ {background:"conversation", icon:"chat", title:"Something new", text:[
   `Ever since nag-start ta mag-istoryahanay, I felt something new sa akon daily routine. Wala man gid ko bi nagalagaw-lagaw kag more on balay and work lang ko since medyo damo na akon clients, which included you also po. Happy gid ko every time ga-message ko sa imo—bisag ga-share na ko sang mga bagay nga out of topic na, just to keep our conversation going po.`]},
- {icon:"tree", title:"A question to myself", text:[
+ {background:"reflection", icon:"tree", title:"A question to myself", text:[
   `That time, I asked myself, “Mark, ready ka na bala mag-enter sa isa ka relationship? Bisan hindi ka pa fully ready mag-commit pareho sang sa imo 4-year crush before?” Pero different ka gid bi in a way nga basta happy lang ko—hindi ko sya ma-explain, basta happy ko while ga-chat sa imo po.`,
   `Those feelings built up over time until na-discover ko na lang.`]},
- {icon:"shore", title:"November 10, 2026", text:[
+ {background:"shoreline", icon:"shore", title:"November 10, 2026", text:[
   `Then I made a decision to ask you last November 10, 2026 at the shoreline to make more formal and cute po. Nakulbaan gid ko ato basi ma-reject ko sa akon first try, pero your response made me so happy kay nag-approved ka and may chance pa gali—even though ara ka pa sa stage sang healing process. I completely understand naman po nga you need time and that you want to try something new nga wala mo na-experience sa imo past relationship.`]},
- {photos:[{src:PHOTOS.lights,cap:"Under the sunset"},{src:PHOTOS.heart,cap:"The heart by the shore"},{src:PHOTOS.letter,cap:"A letter for you"}], title:"Our little memories", text:[
+ {background:"memories", photos:[{src:PHOTOS.lights,cap:"Under the sunset"},{src:PHOTOS.heart,cap:"The heart by the shore"},{src:PHOTOS.letter,cap:"A letter for you"}], title:"Our little memories", text:[
   `A little corner for the places and moments I want to keep with you.`]},
- {icon:"gift", title:"Thank you", text:[
+ {background:"gratitude", icon:"gift", title:"Thank you", text:[
   `Subong nga December 10, 2026, 1 month na since nag-start ko mangaluyag sa imo po. Isa lang gid ka bagay ang mahambal ko subong—“Thank you”—in so many ways:`],
-  list:[`Thank you kay nakilala taka po.`,`Thank you kay may naka-appreciate pa gali sa akon.`,`Thank you kay ara ka sa mga times nga hindi ko okay, bisan wala ko na ginahambal sa imo.`,`Thank you kay ga-reply ka gihapon sa akon mga nonsense nga messages.`,`And thank you for giving me a chance bisan hindi mo ko type HAHAHA, but I’m working on it po!`]},
- {icon:"grad", title:"Until you say “Yes”", text:[
+  list:[`Thank you kay nakilala taka po.`,`Thank you kay may naka-appreciate pa gali sa akon.`,`Thank you kay ara ka sa mga times nga hindi ko okay, bisan wala ko na ginahambal sa imo.`,`Thank you kay na experience ko to talk sa imo about my life same as you po.`,`Thank you kay ga-reply ka gihapon sa akon mga nonsense nga messages.`,`And thank you for giving me a chance bisan hindi mo ko type HAHAHA, but I’m working on it po!`]},
+ {background:"dreams", icon:"grad", title:"Until you say “Yes”", text:[
   `I hope we can maintain this kind of connection until the day you finally say “Yes.” I know hindi na sya automatically ma-achieve kay may mga challenges pa kita nga maagyan to test our resilience, pero I’m hoping nga atubangon naton na together bisan medyo layuanay ta po. Hoping man ko nga i-bless kita next year sa aton mga goals sa life—sa imo internship, graduation, kag sa pagpasar sa LET, kag sa akon man nga maka-obra na para maka-provide sa family while having each other po.`]},
- {icon:"heart", title:"Thank you for coming into my life", text:[
+ {background:"ending", icon:"heart", title:"Thank you for coming into my life", text:[
   `To end this letter po, gusto ko lang ihambal liwat: “Thank you for coming into my life.” Na-fulfill mo na ang 2026 ko, aside sa successful OJT kag graduation nakon po.`]}
 ];

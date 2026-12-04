@@ -8,11 +8,14 @@ import Letter from "./components/Letter";
 import MusicButton from "./components/MusicButton";
 import ShootingStars from "./components/ShootingStars";
 import TapHearts from "./components/TapHearts";
+import SectionBackground from "./components/SectionBackground";
+import { BACKGROUNDS, PAGES } from "./data/letter";
 import { useFx } from "./lib/fx";
 
 export default function App() {
   const { burst } = useFx();
   const envelopeRef = useRef(null);
+  const [activePage, setActivePage] = useState(0);
   const [flap, setFlap] = useState(false);       // envelope flap is open
   const [gone, setGone] = useState(false);       // letter popped up (envelope slides away)
   const [mounted, setMounted] = useState(false); // letter is in the page
@@ -39,6 +42,7 @@ export default function App() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setClosing(true);
     setGone(false);                                              // letter slides back down
+    setActivePage(0);
     if (reduceMotion) {
       setFlap(false);
       setMounted(false);
@@ -57,6 +61,7 @@ export default function App() {
   return (
     <>
       <Sky />
+      <SectionBackground scene={BACKGROUNDS[PAGES[activePage].background]} active={mounted && gone} />
       <Scene />
       <Lights />
       <MusicButton />
@@ -66,7 +71,7 @@ export default function App() {
         <div className={"stage" + (flap ? " open" : "") + (gone ? " gone" : "") + (closing ? " closing" : "")} id="stage">
           <Envelope envelopeRef={envelopeRef} onClick={open} />
           <p className="hint"><Sparkles size={20} color="#f6d27a" fill="#f6d27a" />Tap or press Enter to open your letter</p>
-          {mounted && <Letter key={run} active={gone} onClose={close} />}
+          {mounted && <Letter key={run} active={gone} onClose={close} onSectionChange={setActivePage} />}
         </div>
       </main>
     </>
