@@ -86,6 +86,13 @@ main{position:relative;z-index:3;height:100%;display:grid;place-items:center;pad
 .w{opacity:0;display:inline-block;transform:translateY(8px);animation:in .6s forwards paused}
 .page.vis .w{animation-play-state:running}
 @keyframes in{to{opacity:1;transform:none}}
+.sticker{display:inline-block;vertical-align:middle;width:46px;height:46px;margin:0 3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2));opacity:0;transform:scale(.45) rotate(-18deg);
+ animation:sticker-pop .5s cubic-bezier(.2,1.5,.5,1) var(--sticker-delay) both paused}
+.page.vis .sticker{animation-play-state:running}
+.sticker img{display:block;width:100%;height:100%;object-fit:contain}
+@keyframes sticker-pop{to{opacity:1;transform:scale(1) rotate(-8deg)}}
+.sticker-trail{display:flex;justify-content:center;gap:8px;margin:2px auto 10px}
+.sticker-trail .sticker{width:54px;height:54px;margin:0}
 .sign{font-family:Caveat,cursive;font-size:2rem;color:var(--rose);text-align:right;margin-top:10px}
 .nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 .nav button{font:inherit;font-size:1.1rem;font-weight:600;border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--rose);color:#fff;transition:transform .2s,opacity .2s}

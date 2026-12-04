@@ -6,6 +6,7 @@ import Polaroids from "./Polaroids";
 import Counter from "./Counter";
 import Reply from "./Reply";
 import Surprise from "./Surprise";
+import Sticker from "./Sticker";
 
 // One section of the letter. Words fade in one by one once the section scrolls into view.
 export default function Page({ index, page, vis, last, minH }) {
@@ -24,7 +25,17 @@ export default function Page({ index, page, vis, last, minH }) {
     <section className={"page" + (vis ? " vis" : "")} data-i={index} style={{ minHeight: minH }}>
       {page.photos ? <Polaroids photos={page.photos} /> : <Illustration name={page.icon} />}
       <h2>{page.title}</h2>
-      {paras.map((t, i) => <p key={i}>{wrap(t)}</p>)}
+      {page.stickerTrail && (
+        <div className="sticker-trail" aria-hidden="true">
+          {page.stickerTrail.map((name, i) => <Sticker key={name + i} name={name} delay={0.25 + i * 0.14} />)}
+        </div>
+      )}
+      {paras.map((t, i) => (
+        <p key={i}>
+          {wrap(t)}
+          {i === 0 && page.sticker && <Sticker name={page.sticker} delay={d + 0.25} />}
+        </p>
+      ))}
       {page.list && <ul>{page.list.map((t, i) => <li key={i}>{wrap(t)}</li>)}</ul>}
       {last && <Counter active={vis} />}
       {last && <Surprise />}
