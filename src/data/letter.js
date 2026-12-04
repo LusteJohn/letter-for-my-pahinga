@@ -35,6 +35,12 @@ export const REPLIES = {
   hug: "Hug received po! Gina-send ko sa imo ang isa ka dako nga hug. — My Programmer",
 };
 
+export const SURPRISES = [
+  { id: "wish", label: "A little wish", message: "I hope something small and lovely makes you smile today." },
+  { id: "hug", label: "A warm hug", message: "One gentle virtual hug, sent with care. No need to send one back." },
+  { id: "reminder", label: "A reminder", message: "You are appreciated simply for being you." },
+];
+
 // Each part: icon (see src/art/illustrations.js) OR photos, a title, text paragraphs, optional list.
 export const PAGES = [
  {background:"opening", icon:"star", title:"My letter for my lablab", text:[

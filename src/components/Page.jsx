@@ -5,6 +5,7 @@ import Illustration from "./Illustration";
 import Polaroids from "./Polaroids";
 import Counter from "./Counter";
 import Reply from "./Reply";
+import Surprise from "./Surprise";
 
 // One section of the letter. Words fade in one by one once the section scrolls into view.
 export default function Page({ index, page, vis, last, minH }) {
@@ -26,6 +27,7 @@ export default function Page({ index, page, vis, last, minH }) {
       {paras.map((t, i) => <p key={i}>{wrap(t)}</p>)}
       {page.list && <ul>{page.list.map((t, i) => <li key={i}>{wrap(t)}</li>)}</ul>}
       {last && <Counter active={vis} />}
+      {last && <Surprise />}
       {last && <div className="sign w" style={{ animationDelay: (d + 0.4).toFixed(2) + "s" }}>Yours, {ME}</div>}
       {last && <Reply />}
     </section>
