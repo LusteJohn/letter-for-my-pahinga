@@ -3,8 +3,22 @@ import { X } from "lucide-react";
 import { PAGES } from "../data/letter";
 import Page from "./Page";
 
+function getCenteredPage(container) {
+  const pages = Array.from(container.querySelectorAll(".page"));
+  if (!pages.length) return 0;
+
+  const middle = container.getBoundingClientRect().top + container.clientHeight / 2;
+  return pages.reduce((bestIndex, page, pageIndex) => {
+    const rect = page.getBoundingClientRect();
+    const distance = Math.abs(rect.top + rect.height / 2 - middle);
+    const bestRect = pages[bestIndex].getBoundingClientRect();
+    const bestDistance = Math.abs(bestRect.top + bestRect.height / 2 - middle);
+    return distance < bestDistance ? pageIndex : bestIndex;
+  }, 0);
+}
+
 // The scrollable letter. Tracks scroll progress and which sections have been seen.
-export default function Letter({ onClose, active }) {
+export default function Letter({ onClose, onSectionChange, active }) {
   const scrollRef = useRef(null);
   const closeButtonRef = useRef(null);
   const [seen, setSeen] = useState(() => new Set());
@@ -15,7 +29,9 @@ export default function Letter({ onClose, active }) {
   useEffect(() => {
     const sc = scrollRef.current;
     const fit = () => setMinH(sc.clientHeight - parseFloat(getComputedStyle(sc).paddingTop));
+    const updateActivePage = () => onSectionChange(getCenteredPage(sc));
     fit();
+    const frame = requestAnimationFrame(updateActivePage);
     window.addEventListener("resize", fit);
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
@@ -26,8 +42,12 @@ export default function Letter({ onClose, active }) {
       { root: sc, threshold: 0, rootMargin: "0px 0px -22% 0px" }
     );
     sc.querySelectorAll(".page").forEach((p) => io.observe(p));
-    return () => { io.disconnect(); window.removeEventListener("resize", fit); };
-  }, []);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", fit);
+    };
+  }, [onSectionChange]);
 
   useEffect(() => {
     if (active) closeButtonRef.current?.focus();
@@ -37,6 +57,7 @@ export default function Letter({ onClose, active }) {
     const t = e.currentTarget, m = t.scrollHeight - t.clientHeight;
     setProgress(m > 0 ? (t.scrollTop / m) * 100 : 0);
     setCueOff(t.scrollTop > 20);
+    onSectionChange(getCenteredPage(t));
   };
 
   return (

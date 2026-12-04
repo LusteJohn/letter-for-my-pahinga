@@ -5,11 +5,18 @@
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 20%,var(--night2),var(--night) 70%);color:var(--paper);
  font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.section-bg{position:fixed;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .8s ease}
+.section-bg.active{opacity:1}
+.section-bg svg{width:100%;height:100%}
+.section-sky-top,.section-sky-bottom{transition:stop-color 1.1s ease}
+.section-glow-inner,.section-glow-outer{transition:stop-color 1.1s ease}
+.section-art{opacity:.42;animation:scene-arrive .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:860px 350px}
+@keyframes scene-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 .star{fill:var(--gold);animation:tw 3s ease-in-out infinite}
 .snow{fill:#fff;opacity:.8;animation:fall linear infinite}
 @keyframes fall{from{transform:translate(0,-20px)}50%{transform:translate(14px,55vh)}to{transform:translate(-6px,108vh)}}
-#scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:max(170px,38vh);pointer-events:none}
+#scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:max(170px,38vh);pointer-events:none;z-index:2}
 .gl{filter:drop-shadow(0 0 2.5px currentColor)}
 .bk{filter:blur(2px);animation:bok 6s ease-in-out infinite}
 @keyframes bok{0%,100%{opacity:.04}50%{opacity:.35}}
@@ -18,7 +25,7 @@ body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 20%,var(--ni
 .bulb{animation:glow 2s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
-main{position:relative;height:100%;display:grid;place-items:center;padding:16px}
+main{position:relative;z-index:3;height:100%;display:grid;place-items:center;padding:16px}
 .stage{width:min(92vw,440px);position:relative}
 .hint{text-align:center;font-style:italic;font-size:1.2rem;color:var(--gold);margin-top:18px;transition:opacity .6s}
 .hint svg{vertical-align:-3px;margin-right:6px}
@@ -167,6 +174,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){
  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .env,.flap,.seal{animation:none!important;transition:none!important}
+ .section-art{animation:none!important}
 }
 
 /* React port additions */
