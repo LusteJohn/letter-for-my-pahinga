@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { PAGES } from "../data/letter";
 import Page from "./Page";
 
@@ -25,13 +25,20 @@ export default function Letter({ onClose, onSectionChange, active }) {
   const [progress, setProgress] = useState(0);
   const [cueOff, setCueOff] = useState(false);
   const [minH, setMinH] = useState(400);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const updateActivePage = (container) => {
+    const index = getCenteredPage(container);
+    setActiveIndex(index);
+    onSectionChange(index);
+  };
 
   useEffect(() => {
     const sc = scrollRef.current;
     const fit = () => setMinH(sc.clientHeight - parseFloat(getComputedStyle(sc).paddingTop));
-    const updateActivePage = () => onSectionChange(getCenteredPage(sc));
+    const update = () => updateActivePage(sc);
     fit();
-    const frame = requestAnimationFrame(updateActivePage);
+    const frame = requestAnimationFrame(update);
     window.addEventListener("resize", fit);
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
@@ -57,7 +64,23 @@ export default function Letter({ onClose, onSectionChange, active }) {
     const t = e.currentTarget, m = t.scrollHeight - t.clientHeight;
     setProgress(m > 0 ? (t.scrollTop / m) * 100 : 0);
     setCueOff(t.scrollTop > 20);
-    onSectionChange(getCenteredPage(t));
+    updateActivePage(t);
+  };
+
+  const goToSection = (index) => {
+    const container = scrollRef.current;
+    const target = container.querySelector(`.page[data-i="${index}"]`);
+    if (!target) return;
+
+    const containerTop = container.getBoundingClientRect().top;
+    const targetTop = target.getBoundingClientRect().top;
+    const paddingTop = parseFloat(getComputedStyle(container).paddingTop);
+    const top = container.scrollTop + targetTop - containerTop - paddingTop;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      container.scrollTop = top;
+    } else {
+      container.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   return (
@@ -68,6 +91,43 @@ export default function Letter({ onClose, onSectionChange, active }) {
         {PAGES.map((p, i) => <Page key={i} index={i} page={p} vis={seen.has(i)} last={i === PAGES.length - 1} minH={minH} />)}
       </div>
       <div className={"cue" + (cueOff ? " off" : "")}>Scroll to read ↓</div>
+      <nav className="section-nav" aria-label="Letter section navigation">
+        <button
+          type="button"
+          className="section-arrow"
+          aria-label="Previous section"
+          disabled={activeIndex === 0}
+          onClick={() => goToSection(activeIndex - 1)}
+        >
+          <ChevronLeft size={17} aria-hidden="true" />
+        </button>
+        <span className="section-count" aria-live="polite">
+          {activeIndex + 1} / {PAGES.length}
+        </span>
+        <div className="section-dots" aria-label="Jump to a section">
+          {PAGES.map((page, index) => (
+            <button
+              key={page.title}
+              type="button"
+              className="section-dot"
+              aria-label={`Go to section ${index + 1}: ${page.title}`}
+              aria-current={activeIndex === index ? "step" : undefined}
+              onClick={() => goToSection(index)}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="section-arrow"
+          aria-label="Next section"
+          disabled={activeIndex === PAGES.length - 1}
+          onClick={() => goToSection(activeIndex + 1)}
+        >
+          <ChevronRight size={17} aria-hidden="true" />
+        </button>
+      </nav>
     </article>
   );
 }
