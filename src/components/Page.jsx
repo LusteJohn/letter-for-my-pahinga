@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ME } from "../data/letter";
+import { BACKGROUNDS, ME } from "../data/letter";
 import { useFx } from "../lib/fx";
 import Illustration from "./Illustration";
 import Polaroids from "./Polaroids";
@@ -13,6 +13,7 @@ export default function Page({ index, page, vis, last, minH }) {
   const { burst } = useFx();
   useEffect(() => { if (vis && last) burst(14); }, [vis, last, burst]);
 
+  const paper = BACKGROUNDS[page.background];
   const paras = [].concat(page.text || []);
   const total = [...paras, ...(page.list || [])].join(" ").split(" ").length;
   const step = Math.min(0.06, 2.4 / total);
@@ -22,7 +23,15 @@ export default function Page({ index, page, vis, last, minH }) {
   ));
 
   return (
-    <section className={"page" + (vis ? " vis" : "")} data-i={index} style={{ minHeight: minH }}>
+    <section
+      className={"page" + (vis ? " vis" : "")}
+      data-i={index}
+      style={{
+        minHeight: minH,
+        "--page-paper": paper.paper,
+        "--page-sticker": `url("${import.meta.env.BASE_URL}stickers/${paper.sticker}")`,
+      }}
+    >
       {page.photos ? <Polaroids photos={page.photos} /> : <Illustration name={page.icon} />}
       <h2>{page.title}</h2>
       {page.stickerTrail && (

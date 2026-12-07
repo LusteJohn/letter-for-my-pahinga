@@ -60,7 +60,7 @@ export default function Scene() {
       ))}
       <rect x="14" y="123" width="132" height="5" fill="#3a5a7a" />
       {Array.from({ length: 33 }, (_, i) => 15 + i * 4).map((x) => <rect key={x} x={x} y="124" width="2.5" height="3" fill={TILES[x % 4]} />)}
-      <path className="gl" style={{ color: "#9ad0ff" }} d="M30 122C18 112 16 106 16 102a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 4-2 10-14 20z" fill="#cfe6ff" stroke="#fff" strokeWidth="1.2" />
+      <path className="gl" style={{ color: "#9ad0ff" }} transform="translate(80 0)" d="M30 122C18 112 16 106 16 102a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 4-2 10-14 20z" fill="#cfe6ff" stroke="#fff" strokeWidth="1.2" />
       {crowd.map((p) => (
         <g key={p.n}>
           <rect x={p.x - 3.5} y={p.y + 2.5} width="7" height={160 - p.y} rx="3" fill={TONES[p.n % 5]} />
