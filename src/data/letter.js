@@ -18,14 +18,14 @@ export const MILESTONES = [
 ];
 
 export const BACKGROUNDS = {
-  opening: { top: "#163a46", bottom: "#0a1a26", glow: "#f6d27a", accent: "#f6d27a", art: "stars" },
-  conversation: { top: "#214b50", bottom: "#10252f", glow: "#8ce0d0", accent: "#8ce0d0", art: "chat" },
-  reflection: { top: "#263454", bottom: "#101a30", glow: "#c5caff", accent: "#c5caff", art: "moon" },
-  shoreline: { top: "#31566a", bottom: "#142733", glow: "#ffd29a", accent: "#ffd29a", art: "shore" },
-  memories: { top: "#4b3b50", bottom: "#201d31", glow: "#ffc4bc", accent: "#ffc4bc", art: "memories" },
-  gratitude: { top: "#4b3442", bottom: "#211b2a", glow: "#ff9eaa", accent: "#ff9eaa", art: "heart" },
-  dreams: { top: "#28424d", bottom: "#101c2a", glow: "#b2e6cf", accent: "#b2e6cf", art: "hills" },
-  ending: { top: "#493347", bottom: "#1d1b2b", glow: "#ffd27a", accent: "#ffd27a", art: "heart" },
+  opening: { top: "#163a46", bottom: "#0a1a26", glow: "#f6d27a", accent: "#f6d27a", paper: "#fff0f2", sticker: "heart-bow.png", art: "stars" },
+  conversation: { top: "#214b50", bottom: "#10252f", glow: "#8ce0d0", accent: "#8ce0d0", paper: "#f1f5df", sticker: "open-envelope.png", art: "chat" },
+  reflection: { top: "#263454", bottom: "#101a30", glow: "#c5caff", accent: "#c5caff", paper: "#f3effb", sticker: "winged-heart.png", art: "moon" },
+  shoreline: { top: "#31566a", bottom: "#142733", glow: "#ffd29a", accent: "#ffd29a", paper: "#edf5fb", sticker: "heart-balloon.png", art: "shore" },
+  memories: { top: "#4b3b50", bottom: "#201d31", glow: "#ffc4bc", accent: "#ffc4bc", paper: "#f4effa", sticker: "mailbox.png", art: "memories" },
+  gratitude: { top: "#4b3442", bottom: "#211b2a", glow: "#ff9eaa", accent: "#ff9eaa", paper: "#fff5d9", sticker: "gift-box.png", art: "heart" },
+  dreams: { top: "#28424d", bottom: "#101c2a", glow: "#b2e6cf", accent: "#b2e6cf", paper: "#fff0e8", sticker: "winged-heart.png", art: "hills" },
+  ending: { top: "#493347", bottom: "#1d1b2b", glow: "#ffd27a", accent: "#ffd27a", paper: "#fff0f2", sticker: "hug-heart.png", art: "heart" },
 };
 
 // Gentle replies she can tap at the end (they only show on her screen).
