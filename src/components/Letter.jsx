@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Contrast, X } from "lucide-react";
 import { PAGES } from "../data/letter";
 import Page from "./Page";
 
@@ -26,6 +26,7 @@ export default function Letter({ onClose, onSectionChange, active }) {
   const [cueOff, setCueOff] = useState(false);
   const [minH, setMinH] = useState(400);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [readingMode, setReadingMode] = useState(false);
 
   const updateActivePage = (container) => {
     const index = getCenteredPage(container);
@@ -84,7 +85,16 @@ export default function Letter({ onClose, onSectionChange, active }) {
   };
 
   return (
-    <article className="letter" aria-live="polite">
+    <article className={"letter" + (readingMode ? " reading-mode" : "")} aria-live="polite">
+      <button
+        type="button"
+        className="reading-toggle"
+        aria-pressed={readingMode}
+        onClick={() => setReadingMode((enabled) => !enabled)}
+      >
+        <Contrast size={16} aria-hidden="true" />
+        <span>{readingMode ? "Soft paper" : "High contrast"}</span>
+      </button>
       <button ref={closeButtonRef} className="x" onClick={onClose} aria-label="Close the letter"><X size={14} strokeWidth={2.5} /> Close</button>
       <div className="bar" style={{ width: progress + "%" }} />
       <div className="scroll" ref={scrollRef} onScroll={onScroll}>
@@ -104,6 +114,7 @@ export default function Letter({ onClose, onSectionChange, active }) {
         <span className="section-count" aria-live="polite">
           {activeIndex + 1} / {PAGES.length}
         </span>
+        <span className="section-title">{PAGES[activeIndex].title}</span>
         <div className="section-dots" aria-label="Jump to a section">
           {PAGES.map((page, index) => (
             <button

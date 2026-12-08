@@ -2,6 +2,7 @@
 export const HER = "My Pahinga";
 export const ME = "My Programmer";
 export const ENVELOPE_DATE = "DECEMBER 10, 2026";
+export const KEEPSAKE_DATE = { iso: "2026-12-10", label: "December 10, 2026" };
 
 // Put your own photos in /public/photos and change the file names here.
 const photo = (f) => `${import.meta.env.BASE_URL}photos/${f}`;
@@ -28,17 +29,10 @@ export const BACKGROUNDS = {
   ending: { top: "#493347", bottom: "#1d1b2b", glow: "#ffd27a", accent: "#ffd27a", paper: "#fff0f2", sticker: "hug-heart.png", art: "heart" },
 };
 
-// Gentle replies she can tap at the end (they only show on her screen).
-export const REPLIES = {
-  thanks: "Salamat gid sa pagbasa, lablab. Happy gid ko nga na-read mo ni po. — My Programmer",
-  time: "Okay lang gid, lablab. Take all the time you need. Ara lang ko diri, ginahulat ka po. — My Programmer",
-  hug: "Hug received po! Gina-send ko sa imo ang isa ka dako nga hug. — My Programmer",
-};
-
 export const SURPRISES = [
   { id: "wish", label: "A little wish", message: "I hope something small and lovely makes you smile today." },
-  { id: "hug", label: "A warm hug", message: "One gentle virtual hug, sent with care. No need to send one back." },
-  { id: "reminder", label: "A reminder", message: "You are appreciated simply for being you." },
+  { id: "hug", label: "A virtual hug", message: "Sending one gentle virtual hug, with care. No reply needed." },
+  { id: "reminder", label: "A kind reminder", message: "You are appreciated simply for being you." },
 ];
 
 // Each part: icon (see src/art/illustrations.js) OR photos, a title, text paragraphs, optional list.

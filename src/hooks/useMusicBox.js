@@ -6,6 +6,7 @@ const BASS = [261.63, 220, 174.61, 196];
 
 export function useMusicBox() {
   const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState("");
   const r = useRef({ ac: null, master: null, timer: null, step: 0 });
 
   const bell = (f, t, dur, v) => {
@@ -33,11 +34,14 @@ export function useMusicBox() {
     s.step++;
   };
 
-  const toggle = useCallback(() => {
+  const clearError = useCallback(() => setError(""), []);
+  const toggle = useCallback(async () => {
     const s = r.current;
+    setError("");
     try {
       if (!s.ac) {
         const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) throw new Error("Audio is not supported in this browser.");
         s.ac = new AC();
         s.master = s.ac.createGain();
         s.master.gain.value = 0.8;
@@ -46,16 +50,22 @@ export function useMusicBox() {
       if (s.timer) {
         clearInterval(s.timer);
         s.timer = null;
-        s.ac.suspend();
         setPlaying(false);
+        await s.ac.suspend();
+        return false;
       } else {
-        s.ac.resume();
+        await s.ac.resume();
         tick();
         s.timer = setInterval(tick, 480);
         setPlaying(true);
+        return true;
       }
-    } catch {
-      /* audio not available */
+    } catch (audioError) {
+      if (s.timer) clearInterval(s.timer);
+      s.timer = null;
+      setPlaying(false);
+      setError(audioError instanceof Error ? audioError.message : "The music box could not start.");
+      return false;
     }
   }, []);
 
@@ -64,5 +74,5 @@ export function useMusicBox() {
     r.current.ac?.close();
   }, []);
 
-  return { playing, toggle };
+  return { playing, toggle, error, clearError };
 }
