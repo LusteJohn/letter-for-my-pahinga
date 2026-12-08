@@ -17,8 +17,8 @@ export default function Surprise() {
 
   return (
     <div className="surprise">
-      <h3>A tiny surprise for you</h3>
-      <p>Pick whichever feels nice. This one is just for fun, no reply needed.</p>
+      <h3>Choose a little note</h3>
+      <p>Choose one if you like. It stays here and won’t be sent anywhere.</p>
       <div className="surprise-choices">
         {SURPRISES.map((surprise) => {
           const Icon = ICONS[surprise.id];
